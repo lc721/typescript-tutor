@@ -1,0 +1,24 @@
+[
+  {
+    "id": "custom-example-retry",
+    "type": "predict",
+    "stage": 1,
+    "concepts": ["parameter", "boolean"],
+    "source": "bts-fan-bridge · lib/elevenlabs.ts",
+    "glossary": [
+      {
+        "term": "default parameter",
+        "plain": "A value written after = in the parameter list. It is used only when the caller leaves that argument out."
+      }
+    ],
+    "question": "callElevenLabs gives isRetry a default. The first call does not pass that argument. What is attempt?",
+    "code": "function labelAttempt(isRetry = false): string {\n  return isRetry ? 'second try' : 'first try'\n}\n\nconst attempt = labelAttempt()",
+    "choices": [
+      "first try. A missing argument uses the default, false.",
+      "second try. A default of false means the flag starts true.",
+      "undefined. Defaults are only comments."
+    ],
+    "answer": "first try. A missing argument uses the default, false.",
+    "explanation": "isRetry = false means: if the caller passes nothing, use false. The real signature in lib/elevenlabs.ts is callElevenLabs(apiKey, prompt, isRetry = false). The first attempt is not a retry. A later call passes true so a copyright suggestion is not retried forever."
+  }
+]

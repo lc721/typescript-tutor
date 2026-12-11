@@ -1,0 +1,362 @@
+[
+  {
+    "id": "s2-demo-lookup",
+    "type": "predict",
+    "stage": 2,
+    "concepts": ["object"],
+    "source": "bts-fan-bridge · lib/elevenlabs.ts",
+    "glossary": [
+      {
+        "term": "object",
+        "plain": "A set of named values in one box. Here the dedication text is the name, and the mp3 path is the value. You read a value with object['name'] or object.name."
+      },
+      {
+        "term": "Record",
+        "plain": "Record<string, string> is a type label: an object whose names are strings and whose values are strings."
+      }
+    ],
+    "question": "Demo phrases skip the paid music API. What is path?",
+    "code": "const DEMO_PHRASES: Record<string, string> = {\n  'For Jimin, from Seoul': '/demo/jimin-seoul.mp3',\n  'RM, you changed how I hear silence': '/demo/rm-silence.mp3',\n}\nconst path = DEMO_PHRASES['For Jimin, from Seoul']",
+    "choices": [
+      "/demo/jimin-seoul.mp3",
+      "undefined. Objects cannot be read with square brackets.",
+      "For Jimin, from Seoul"
+    ],
+    "answer": "/demo/jimin-seoul.mp3",
+    "explanation": "DEMO_PHRASES is an object. The text in brackets is the name to look up, and the value stored under that name is the mp3 path. The real generateBridge function uses this so two sample dedications can play a saved file instead of calling ElevenLabs."
+  },
+  {
+    "id": "s2-photo-cap",
+    "type": "predict",
+    "stage": 2,
+    "concepts": ["array"],
+    "source": "bts-fan-bridge · app/page.tsx",
+    "glossary": [
+      {
+        "term": "array",
+        "plain": "A list of values in order. The first item is index 0, not 1. length is how many items are in the list."
+      },
+      {
+        "term": "slice",
+        "plain": "slice(start, end) copies part of an array. The end index is not included. It does not change the original list."
+      }
+    ],
+    "question": "The photo field keeps a limited copy of the chosen files. How many items are in photos?",
+    "code": "const picked = ['a.jpg', 'b.jpg', 'c.jpg', 'd.jpg', 'e.jpg', 'f.jpg']\nconst photos = picked.slice(0, 5)",
+    "choices": [
+      "5. slice(0, 5) copies from the start up to, but not including, index 5.",
+      "6. slice keeps every file.",
+      "0. slice deletes the array."
+    ],
+    "answer": "5. slice(0, 5) copies from the start up to, but not including, index 5.",
+    "explanation": "Indexes 0, 1, 2, 3, and 4 are copied. Index 5 (f.jpg) is left out. picked itself is unchanged. The real handler is Array.from(e.target.files ?? []).slice(0, 5), because the page says 1–5 photos."
+  },
+  {
+    "id": "s2-map-paths",
+    "type": "predict",
+    "stage": 2,
+    "concepts": ["map", "array"],
+    "source": "bts-fan-bridge · lib/storage.ts",
+    "glossary": [
+      {
+        "term": ".map()",
+        "plain": "Walks a list and builds a new list of the same length. The function you pass decides each new item. The old list stays as it was."
+      }
+    ],
+    "question": "uploadPhotos names each file from its position. What is paths?",
+    "code": "const files = ['one.jpg', 'two.jpg']\nconst paths = files.map((file, i) => `photo-${i}.jpg`)",
+    "choices": [
+      "['photo-0.jpg', 'photo-1.jpg']",
+      "'photo-0.jpg'",
+      "['one.jpg', 'two.jpg']"
+    ],
+    "answer": "['photo-0.jpg', 'photo-1.jpg']",
+    "explanation": "map calls the arrow function once per file. i is the index, starting at 0. The original names are not copied into paths. The real upload uses photo-${i}.jpg inside put(), then collects the returned urls. The list length stays 2."
+  },
+  {
+    "id": "s2-filter-video",
+    "type": "predict",
+    "stage": 2,
+    "concepts": ["filter", "array"],
+    "source": "Same idea as the format list in bts-fan-bridge · lib/canvas-player.ts",
+    "glossary": [
+      {
+        "term": ".filter()",
+        "plain": "Builds a new list with only the items where the function returns true. Items that fail the test are left out. The result can be shorter than the original."
+      }
+    ],
+    "question": "What is videoTypes?",
+    "code": "const candidates = ['video/webm', 'audio/mpeg', 'video/mp4']\nconst videoTypes = candidates.filter((type) => type.startsWith('video/'))",
+    "choices": [
+      "['video/webm', 'video/mp4']",
+      "[true, false, true]",
+      "['audio/mpeg']"
+    ],
+    "answer": "['video/webm', 'video/mp4']",
+    "explanation": "startsWith('video/') is true for the first and third items, so filter keeps those strings. audio/mpeg is dropped. filter does not return the booleans. It returns the items that passed. The real recorder instead uses find to pick the first format the browser supports."
+  },
+  {
+    "id": "s2-find-mime",
+    "type": "predict",
+    "stage": 2,
+    "concepts": ["find"],
+    "source": "bts-fan-bridge · lib/canvas-player.ts (simplified). The real code calls MediaRecorder.isTypeSupported.",
+    "glossary": [
+      {
+        "term": ".find()",
+        "plain": "Returns the first item that passes the test, or undefined if none do. Unlike filter, it does not return a list."
+      }
+    ],
+    "question": "The recorder picks the first format this browser can use. What is mimeType?",
+    "code": "const candidates = ['video/webm', 'video/mp4']\nconst supported = new Set(['video/mp4'])\nconst mimeType = candidates.find((type) => supported.has(type))",
+    "choices": [
+      "'video/mp4'. find stops at the first match.",
+      "'video/webm'. find always returns the first item.",
+      "['video/mp4']"
+    ],
+    "answer": "'video/mp4'. find stops at the first match.",
+    "explanation": "webm is tested first and is not in supported, so find keeps going. mp4 matches, and that string is the result. Not an array. A Set is a collection built for yes-or-no lookups. has asks whether the format is in it. If nothing matched, mimeType would be undefined, and the real function throws 'Video recording is not supported in this browser'."
+  },
+  {
+    "id": "s2-blank-text",
+    "type": "predict",
+    "stage": 2,
+    "concepts": ["if"],
+    "source": "bts-fan-bridge · app/api/bridge/route.ts",
+    "glossary": [
+      {
+        "term": "if",
+        "plain": "Runs the following block only when its condition is true. else runs when the condition is false. ! means not."
+      },
+      {
+        "term": "truthy",
+        "plain": "A value if treats as yes. Any non-empty string is truthy, including a string of spaces. An empty string is not."
+      }
+    ],
+    "question": "The API rejects a bad dedication. What does this snippet print?",
+    "code": "const text = '   '\nif (!text || text.trim().length === 0) {\n  console.log('rejected')\n} else {\n  console.log('ok')\n}",
+    "choices": [
+      "rejected. The string is only spaces, and trim() makes its length 0.",
+      "ok. A string with characters always passes, spaces included.",
+      "Nothing. if does not run either branch."
+    ],
+    "answer": "rejected. The string is only spaces, and trim() makes its length 0.",
+    "explanation": "!text is false, because a string of spaces is truthy. But trim() removes those spaces, the length is 0, and || means either side is enough. The condition is true, so the first branch runs. The real route uses this so a blank dedication never calls the music API."
+  },
+  {
+    "id": "s2-copy-label",
+    "type": "predict",
+    "stage": 2,
+    "concepts": ["ternary", "boolean"],
+    "source": "bts-fan-bridge · app/v/[id]/ShareButtons.tsx",
+    "glossary": [
+      {
+        "term": "ternary",
+        "plain": "Written condition ? whenTrue : whenFalse. It picks one of two values. It is an expression, so the result can be stored in a const or placed inside JSX, the HTML-like syntax React uses."
+      }
+    ],
+    "question": "The copy button chooses its label like this. What is label?",
+    "code": "const copied = true\nconst label = copied ? 'Copied!' : 'Copy link'",
+    "choices": [
+      "Copied!",
+      "Copy link",
+      "true"
+    ],
+    "answer": "Copied!",
+    "explanation": "copied is true, so the ternary picks the value before the colon. The real button writes this inline: {copied ? 'Copied!' : 'Copy link'}. The braces tell JSX to run that expression and show the resulting text."
+  },
+  {
+    "id": "s2-missing-text",
+    "type": "predict",
+    "stage": 2,
+    "concepts": ["optional", "object"],
+    "source": "bts-fan-bridge · app/api/bridge/route.ts",
+    "glossary": [
+      {
+        "term": "optional property",
+        "plain": "The ? in text?: string means this field may be missing. If it is present, it is a string."
+      },
+      {
+        "term": "??",
+        "plain": "The nullish coalescing operator. It uses the right-hand value only when the left is null or undefined. It does not replace an empty string, 0, or false."
+      }
+    ],
+    "question": "The upload action reads the dedication from the request body. What is text?",
+    "code": "const body: { text?: string } = {}\nconst text = body.text ?? ''",
+    "choices": [
+      "An empty string. text was missing, and ?? supplies '' in that case.",
+      "undefined. ?? only replaces empty strings.",
+      "The string \"text\""
+    ],
+    "answer": "An empty string. text was missing, and ?? supplies '' in that case.",
+    "explanation": "body has no text field, so body.text is undefined. ?? sees undefined and uses ''. The real line is const text = body.text ?? ''. Later code can call text.trim() without first checking for undefined. If the fan sent text: '', ?? would keep that empty string, because '' is not null or undefined."
+  },
+  {
+    "id": "s2-spread-options",
+    "type": "predict",
+    "stage": 2,
+    "concepts": ["spread", "object"],
+    "source": "Same shape as the options object passed to put() in bts-fan-bridge · lib/storage.ts",
+    "glossary": [
+      {
+        "term": "spread",
+        "plain": "The ... in front of an object copies that object's fields into a new object. If the new object sets the same field again, the later one wins."
+      }
+    ],
+    "question": "What is photoOptions.access?",
+    "code": "const base = { access: 'public', token: 'secret' }\nconst photoOptions = { ...base, contentType: 'image/jpeg' }",
+    "choices": [
+      "'public'. The spread copies the fields from base, then contentType is added.",
+      "undefined. A spread clears the object it copies.",
+      "'image/jpeg'"
+    ],
+    "answer": "'public'. The spread copies the fields from base, then contentType is added.",
+    "explanation": "photoOptions has access, token, and contentType. access is still 'public' because nothing overwrote it. contentType was not on base. It was added after the spread. The real put() calls pass a fresh object like { access: 'public', contentType, token } rather than a spread, but the shape is the same: one object of settings."
+  },
+  {
+    "id": "s2-read-json",
+    "type": "explain-line",
+    "stage": 2,
+    "concepts": ["destructuring", "object"],
+    "source": "bts-fan-bridge · app/page.tsx",
+    "glossary": [
+      {
+        "term": "destructuring",
+        "plain": "A shortcut that copies fields out of an object into their own names. { uuid, audioUrl } means take those two fields and store them in constants with those names."
+      },
+      {
+        "term": "state",
+        "plain": "A React value the screen shows. Calling the setter (setAudioSrc, setStage) updates the page. You will go further on this in the web-apps stage."
+      }
+    ],
+    "question": "Tap a line to read it. What does the first line do?",
+    "code": "const { uuid, audioUrl } = await res.json()\nuuidRef.current = uuid\nsetAudioSrc(audioUrl)\nsetStage('preview')",
+    "lineAnnotations": {
+      "1": "Destructuring. res.json() is the server's answer, an object. This line pulls out uuid and audioUrl. await waits until that JSON has been read.",
+      "2": "Saves the id on a ref so a later tap (Make my video) can still see it. A ref is a box React does not reset on every screen update.",
+      "3": "Saves the mp3 address in state. That is what makes the preview player show the audio.",
+      "4": "stage names which screen is showing: idle, generating, preview, and so on. This moves the page to the preview screen."
+    },
+    "choices": [
+      "It takes uuid and audioUrl off the JSON object the server returned.",
+      "It uploads the video to storage.",
+      "It checks that the dedication is under 120 characters."
+    ],
+    "answer": "It takes uuid and audioUrl off the JSON object the server returned.",
+    "explanation": "The server answered with an object shaped like { uuid, audioUrl }. Line 1 copies those fields into local names. The later lines only store them. The 120-character cap happens earlier, on the textarea, with slice(0, 120). The upload of the video happens after the fan taps Make my video."
+  },
+  {
+    "id": "s2-wrap-loop",
+    "type": "explain-line",
+    "stage": 2,
+    "concepts": ["loop", "array"],
+    "source": "Simplified from wrapText in bts-fan-bridge · lib/canvas-player.ts. The real loop also starts a new line when the text is wider than the video.",
+    "glossary": [
+      {
+        "term": "for...of",
+        "plain": "A loop that walks an array one item at a time. for (const word of words) sets word to each item, from first to last, and runs the body once per item."
+      }
+    ],
+    "question": "Tap the lines, then answer. What is lines at the end?",
+    "code": "const words = ['For', 'Jimin']\nconst lines: string[] = []\nlet current = ''\nfor (const word of words) {\n  current = current ? `${current} ${word}` : word\n}\nif (current) lines.push(current)",
+    "lineAnnotations": {
+      "1": "words is the dedication split on spaces. There are two words here.",
+      "2": "lines will collect finished lines. : string[] means an array of strings. It starts empty.",
+      "3": "current is the line being built. It is let, because each word assigns a new string to it.",
+      "4": "The loop visits each word. word is const because it is a new name on each pass, not a name you reassign inside the body.",
+      "5": "If current already has text, add a space and the word. If it is still an empty string, just use the word. That is a ternary.",
+      "7": "After the loop, push the last line into lines. if (current) skips the push when current is empty, because an empty string is not truthy."
+    },
+    "choices": [
+      "['For Jimin']",
+      "['For', 'Jimin']",
+      "For Jimin, as a string, not a list"
+    ],
+    "answer": "['For Jimin']",
+    "explanation": "First pass: current is empty, so it becomes For. Second pass: current already has text, so it becomes For Jimin. The loop ends, and push puts that one string into lines. lines is an array with one item. The real wrapText starts a new line when the measured text is wider than the canvas."
+  },
+  {
+    "id": "s2-map-not-filter",
+    "type": "spot-bug",
+    "stage": 2,
+    "concepts": ["map", "filter"],
+    "source": "Practice bug. bts-fan-bridge · lib/canvas-player.ts uses find on a list of types, not this map.",
+    "question": "The author meant to keep only the video types. What is wrong?",
+    "code": "const candidates = ['video/webm', 'audio/mpeg', 'video/mp4']\nconst videoTypes = candidates.map((type) => type.startsWith('video/'))",
+    "choices": [
+      "map returns a boolean for each item, so videoTypes is [true, false, true]. filter would keep the matching strings.",
+      "startsWith is not a real method on strings.",
+      "map deletes audio/mpeg from the original candidates array."
+    ],
+    "answer": "map returns a boolean for each item, so videoTypes is [true, false, true]. filter would keep the matching strings.",
+    "explanation": "The arrow function returns true or false, and map saves those return values. It does not filter. candidates is also unchanged. map builds a new array. The fix is filter, which keeps the item when the function returns true: candidates.filter((type) => type.startsWith('video/'))."
+  },
+  {
+    "id": "s2-or-not-and",
+    "type": "spot-bug",
+    "stage": 2,
+    "concepts": ["boolean"],
+    "source": "Practice bug. The real line in bts-fan-bridge · app/page.tsx uses &&, so both a dedication and a photo are required.",
+    "glossary": [
+      {
+        "term": "||",
+        "plain": "Reads as or. The whole expression is true when either side is true. && is and: both sides must be true."
+      }
+    ],
+    "question": "The button should stay off until there is text and at least one photo. What does this version get wrong?",
+    "code": "const text = 'For Jimin'\nconst photos: string[] = []\nconst canGenerate = text.trim().length > 0 || photos.length > 0",
+    "choices": [
+      "|| turns the button on when either side is present. photos is empty, but canGenerate is still true.",
+      "trim() removes the photos.",
+      "|| is a comment, so the line does nothing."
+    ],
+    "answer": "|| turns the button on when either side is present. photos is empty, but canGenerate is still true.",
+    "explanation": "The text side is true. || stops there and the whole expression is true, even though photos.length is 0. The real page uses &&, so a dedication with no photos does not enable Generate. Swapping && and || is a small diff and a real behavior change. Worth catching."
+  },
+  {
+    "id": "s2-drop-slice",
+    "type": "review-diff",
+    "stage": 2,
+    "concepts": ["array"],
+    "source": "bts-fan-bridge · app/page.tsx",
+    "glossary": [
+      {
+        "term": "??",
+        "plain": "If the fan picked no files, e.target.files is null. ?? [] uses an empty array in that case, so Array.from still has something to copy."
+      }
+    ],
+    "question": "An agent removed .slice(0, 5). The label on the page says 1–5 photos. Is this change safe?",
+    "diffBefore": "onChange={e => setPhotos(Array.from(e.target.files ?? []).slice(0, 5))}",
+    "code": "onChange={e => setPhotos(Array.from(e.target.files ?? []))}",
+    "choices": [
+      "No. Without slice, a sixth file stays in the list. The page is built around a cap of 5.",
+      "Yes. Array.from already keeps only five files.",
+      "Yes. Removing code is safe whenever the file still typechecks."
+    ],
+    "answer": "No. Without slice, a sixth file stays in the list. The page is built around a cap of 5.",
+    "explanation": "Array.from copies every chosen file. slice was the cap. The type checker does not know about the '1–5' label, so this still typechecks and is still a behavior bug. A diff that only deletes code can still change what the product does. The video timeline also divides its length by the number of photos, so a sixth photo changes the pacing."
+  },
+  {
+    "id": "s2-weaken-guard",
+    "type": "review-diff",
+    "stage": 2,
+    "concepts": ["if"],
+    "source": "bts-fan-bridge · app/api/bridge/route.ts",
+    "glossary": [
+      {
+        "term": "typeof",
+        "plain": "typeof text !== 'string' asks whether the value is text. The request body is JSON the browser sent, so a client could send a number or an object instead of a dedication."
+      }
+    ],
+    "question": "An agent shortened the check that rejects a bad dedication. Is the shorter version safe?",
+    "diffBefore": "if (!text || typeof text !== 'string' || text.trim().length === 0) {\n  return NextResponse.json({ error: 'text is required' }, { status: 400 })\n}",
+    "code": "if (!text) {\n  return NextResponse.json({ error: 'text is required' }, { status: 400 })\n}",
+    "choices": [
+      "No. A dedication of only spaces is still truthy, so !text does not catch it. A non-string would also slip through.",
+      "Yes. !text already rejects spaces and numbers.",
+      "Yes. typeof is only useful for numbers, so dropping it changes nothing."
+    ],
+    "answer": "No. A dedication of only spaces is still truthy, so !text does not catch it. A non-string would also slip through.",
+    "explanation": "The original check rejects three cases: missing text, a value that is not a string, and a string that is blank after trim. !text only rejects missing text and an empty string. '   ' would pass, and so would a number. The type checker allows this edit because the body was read as JSON. Passing the type check is not the same as a safe change. The real route keeps the longer check."
+  }
+]
