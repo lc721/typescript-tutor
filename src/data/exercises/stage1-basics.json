@@ -1,0 +1,294 @@
+[
+  {
+    "id": "s1-token-const",
+    "type": "predict",
+    "stage": 1,
+    "concepts": ["const"],
+    "source": "bts-fan-bridge · lib/storage.ts",
+    "glossary": [
+      {
+        "term": "const",
+        "plain": "const creates a named value that the code is not supposed to point at something else later. You can still change the insides of an object or array held by const."
+      }
+    ],
+    "question": "This is the first line of the file that uploads audio. What is token?",
+    "code": "const token = process.env.BLOB_READ_WRITE_TOKEN",
+    "choices": [
+      "A name for the storage key. const means later lines should not assign a new value to token.",
+      "A function that uploads the mp3.",
+      "A type label that turns the key into a number."
+    ],
+    "answer": "A name for the storage key. const means later lines should not assign a new value to token.",
+    "explanation": "token holds a secret key read from the machine's settings (process.env). Nothing is uploaded on this line. const is a promise, checked by TypeScript, that this file will not point the name token at a different value."
+  },
+  {
+    "id": "s1-audio-path",
+    "type": "predict",
+    "stage": 1,
+    "concepts": ["template-literal", "const"],
+    "source": "bts-fan-bridge · lib/storage.ts",
+    "glossary": [
+      {
+        "term": "template literal",
+        "plain": "A string written in backticks, not quotes. ${name} inserts the value of name. Ordinary quotes do not do that."
+      }
+    ],
+    "question": "uploadAudio builds a file path this way. If uuid is abc-123, what is path?",
+    "code": "const uuid = 'abc-123'\nconst path = `${uuid}/audio.mp3`",
+    "choices": [
+      "abc-123/audio.mp3",
+      "${uuid}/audio.mp3",
+      "/audio.mp3"
+    ],
+    "answer": "abc-123/audio.mp3",
+    "explanation": "Backticks make a template literal. ${uuid} is replaced by the value abc-123. The real upload in lib/storage.ts uses `${uuid}/audio.mp3`, so each fan's audio gets its own folder. const means path is not reassigned after this."
+  },
+  {
+    "id": "s1-can-generate",
+    "type": "predict",
+    "stage": 1,
+    "concepts": ["boolean"],
+    "source": "bts-fan-bridge · app/page.tsx",
+    "glossary": [
+      {
+        "term": "boolean",
+        "plain": "A yes-or-no value: true or false. It is not text, so it does not have quotes."
+      },
+      {
+        "term": "&&",
+        "plain": "Reads as and. The whole expression is true only when the left side and the right side are both true."
+      }
+    ],
+    "question": "The home page enables Generate only when canGenerate is true. What is canGenerate here?",
+    "code": "const text = 'For Jimin'\nconst photos = ['a.jpg']\nconst canGenerate = text.trim().length > 0 && photos.length > 0",
+    "choices": [
+      "true. The dedication has text, and there is at least one photo.",
+      "false. && always produces false.",
+      "For Jimin"
+    ],
+    "answer": "true. The dedication has text, and there is at least one photo.",
+    "explanation": "trim() removes spaces at the ends of the text. length is how many characters remain, and it is greater than 0. photos.length is 1, which is also greater than 0. && requires both, so canGenerate is true. The real line in app/page.tsx is text.trim().length > 0 && photos.length > 0."
+  },
+  {
+    "id": "s1-arrow-trim",
+    "type": "predict",
+    "stage": 1,
+    "concepts": ["arrow-function", "parameter"],
+    "source": "bts-fan-bridge · lib/elevenlabs.ts",
+    "glossary": [
+      {
+        "term": "arrow function",
+        "plain": "A function written as (inputs) => result. This one is stored under the name sanitize, so you can call it later."
+      },
+      {
+        "term": "parameter",
+        "plain": "An input name for a function. text is the dedication the caller passes in. The : string after it is a type label, not part of the value."
+      }
+    ],
+    "question": "sanitizeForPrompt in the real file cleans a dedication before sending it. What is result here?",
+    "code": "const sanitize = (text: string): string => {\n  return text.trim()\n}\n\nconst result = sanitize('  hello  ')",
+    "choices": [
+      "hello",
+      "  hello  ",
+      "sanitize"
+    ],
+    "answer": "hello",
+    "explanation": "sanitize is a function. Calling it with '  hello  ' runs the body, and trim() removes the spaces. The : string notes say the input and the result are text. They are for the type checker. They are not part of hello. The real sanitizeForPrompt also replaces artist names, then trims."
+  },
+  {
+    "id": "s1-type-label",
+    "type": "predict",
+    "stage": 1,
+    "concepts": ["type-annotation", "number"],
+    "source": "bts-fan-bridge · app/page.tsx (the dedication counter uses text.length)",
+    "glossary": [
+      {
+        "term": "type label",
+        "plain": "A note written with a colon, such as : number. It says what kind of value a name holds. TypeScript erases these notes when the app runs. They do not change the result. They let you, and the checker, catch mismatches."
+      },
+      {
+        "term": "number",
+        "plain": "The type of numeric values such as 3 or 9.5. The digits in a string, like \"9\", are text, not a number, until something converts them."
+      }
+    ],
+    "question": "The dedication box shows a character count. What is count when this runs?",
+    "code": "const text = 'For Jimin'\nconst count: number = text.length",
+    "choices": [
+      "9. The : number label is for the checker. It is not inserted into the value.",
+      "The word number.",
+      "For Jimin"
+    ],
+    "answer": "9. The : number label is for the checker. It is not inserted into the value.",
+    "explanation": "For Jimin is nine characters: F, o, r, space, J, i, m, i, n. text.length is that count. : number tells TypeScript count is a number. When the page runs, the label is gone, and count is still 9. A fan never sees the colon."
+  },
+  {
+    "id": "s1-let-copied",
+    "type": "predict",
+    "stage": 1,
+    "concepts": ["let"],
+    "source": "bts-fan-bridge · app/v/[id]/ShareButtons.tsx",
+    "glossary": [
+      {
+        "term": "let",
+        "plain": "let creates a named value that the code may assign again later. Use it when the value is meant to change. Use const when it is not."
+      }
+    ],
+    "question": "Share buttons start with copied as false, then set it to true after a tap. What is copied at the end of this snippet?",
+    "code": "let copied = false\ncopied = true",
+    "choices": [
+      "true. let allows a later assignment. const would not.",
+      "false. A value can never change.",
+      "The program stops, because copied was already set."
+    ],
+    "answer": "true. let allows a later assignment. const would not.",
+    "explanation": "The first line creates copied and sets it to false. The second line points that same name at true. That is legal because the name was declared with let. The real component stores this in React state (useState), which is the React version of a value that changes, and the button label flips to Copied!"
+  },
+  {
+    "id": "s1-upload-audio",
+    "type": "explain-line",
+    "stage": 1,
+    "concepts": ["function", "return-type"],
+    "source": "bts-fan-bridge · lib/storage.ts (line breaks added so it fits a phone)",
+    "glossary": [
+      {
+        "term": "function",
+        "plain": "A named block of code you can run later. Inputs go in the parentheses. return hands a value back to the caller."
+      },
+      {
+        "term": "return type",
+        "plain": "The : Promise<string> after the parentheses says what the function hands back. Promise means the result arrives after waiting (the upload). string means that result is text: the file's web address."
+      }
+    ],
+    "question": "Tap a line to read it in plain English. What does uploadAudio hand back when the upload works?",
+    "code": "export async function uploadAudio(\n  uuid: string,\n  buffer: ArrayBuffer,\n): Promise<string> {\n  const { url } = await put(`${uuid}/audio.mp3`, buffer, {\n    access: 'public',\n    contentType: 'audio/mpeg',\n    token,\n  })\n  return url\n}",
+    "lineAnnotations": {
+      "1": "export lets other files call this function. async means the body waits on work that takes time, the upload. The name is uploadAudio.",
+      "2": "uuid is an input. : string says it is text. In this app it is the id for one fan's video.",
+      "3": "buffer is the other input: the mp3 bytes. ArrayBuffer is the type label for a bag of raw bytes.",
+      "4": "Promise<string> is the return type. When the upload finishes, the function hands back text.",
+      "5": "put uploads the file. The path uses a template literal: the id, a slash, then audio.mp3. await pauses until the upload finishes. { url } pulls the url field out of the result. That shortcut is called destructuring.",
+      "6": "access: 'public' means anyone with the link can fetch the mp3.",
+      "7": "contentType tells storage this file is an mp3.",
+      "8": "token is the storage key from the top of the file. It authorizes the upload.",
+      "10": "return url hands that address back to whoever called uploadAudio."
+    },
+    "choices": [
+      "A string: the public address of the mp3.",
+      "The audio bytes themselves.",
+      "Nothing. A function marked async cannot return a value."
+    ],
+    "answer": "A string: the public address of the mp3.",
+    "explanation": "The return type Promise<string> and the line return url agree: the caller receives text, the url from storage. The bytes were an input, not the result. async does not block a return. It means the string arrives after the wait."
+  },
+  {
+    "id": "s1-share-url",
+    "type": "explain-line",
+    "stage": 1,
+    "concepts": ["function", "template-literal"],
+    "source": "bts-fan-bridge · lib/canvas-player.ts (line breaks added so it fits a phone)",
+    "glossary": [
+      {
+        "term": "encodeURIComponent",
+        "plain": "Rewrites spaces and punctuation so they are safe inside a web address. A space in a dedication would otherwise break the link."
+      }
+    ],
+    "question": "Tap a line, then answer. What does buildShareUrl hand back?",
+    "code": "export function buildShareUrl(\n  uuid: string,\n  text: string,\n  videoUrl: string,\n): string {\n  const encoded = encodeURIComponent(text)\n  const video = encodeURIComponent(videoUrl)\n  return `/v/${uuid}?text=${encoded}` +\n    `&videoUrl=${video}`\n}",
+    "lineAnnotations": {
+      "1": "This declares a function named buildShareUrl and exports it so the API route can call it.",
+      "2": "uuid is an input, and : string says it is text. It is the id of this fan's video.",
+      "3": "text is the dedication, also text.",
+      "4": "videoUrl is the address of the uploaded video, also text.",
+      "5": "): string is the return type. This function hands back text, not a video file and not a yes-or-no.",
+      "6": "encodeURIComponent rewrites the dedication so a space does not break the link. encoded holds that text.",
+      "7": "The video address is rewritten the same way.",
+      "8": "The return starts the path: /v/, the id, then the dedication. Backticks build a string, and ${name} inserts a value.",
+      "9": "The video address is joined on. The real file in canvas-player.ts does this in one return. It is split here so the line fits a phone."
+    },
+    "choices": [
+      "A string path, such as /v/abc?text=..., that opens the share page.",
+      "The video file itself.",
+      "true, if the video uploaded."
+    ],
+    "answer": "A string path, such as /v/abc?text=..., that opens the share page.",
+    "explanation": "The return type is string, and the return lines build one path, such as /v/abc?text=...&videoUrl=.... That string opens the share page. It does not contain the video bytes. The real function writes this as a single template literal. It is split here so it fits a phone."
+  },
+  {
+    "id": "s1-const-reassign",
+    "type": "spot-bug",
+    "stage": 1,
+    "concepts": ["const", "let"],
+    "source": "Practice bug. The real file app/v/[id]/ShareButtons.tsx uses let (via useState) because copied changes.",
+    "glossary": [
+      {
+        "term": "const vs let",
+        "plain": "const: do not point this name at a new value. let: this name is expected to change. Reassigning a const is a type error."
+      }
+    ],
+    "question": "Someone suggested this for the copy button. What is wrong?",
+    "code": "const copied = false\ncopied = true",
+    "choices": [
+      "copied is const, so the second line is not allowed. The value is meant to change, so it should be let.",
+      "true should be written as \"true\" with quotes.",
+      "false is not a valid value in TypeScript."
+    ],
+    "answer": "copied is const, so the second line is not allowed. The value is meant to change, so it should be let.",
+    "explanation": "Line 2 assigns a new value to copied. That is illegal after const. The type checker reports it, and the file will not build. If the value flips from false to true, declare it with let. The real share button keeps this flag in React state, which is allowed to update."
+  },
+  {
+    "id": "s1-wrong-return-type",
+    "type": "spot-bug",
+    "stage": 1,
+    "concepts": ["return-type", "number"],
+    "source": "Practice bug, in the shape of the photo list on app/page.tsx. The real page does not declare this function.",
+    "question": "What should you flag before accepting this helper?",
+    "code": "function photoCount(files: string[]): string {\n  return files.length\n}",
+    "choices": [
+      "The return type says string, but files.length is a number. The type checker rejects the mismatch.",
+      "string[] means the array is empty.",
+      "length counts only the first file."
+    ],
+    "answer": "The return type says string, but files.length is a number. The type checker rejects the mismatch.",
+    "explanation": "The : string after the parentheses promises text. files.length is a number (how many files). TypeScript does not convert one into the other for you. Either change the return type to number, or turn the count into text on purpose, for example String(files.length). Do not ignore this. It means the function's label is lying."
+  },
+  {
+    "id": "s1-let-to-const",
+    "type": "review-diff",
+    "stage": 1,
+    "concepts": ["const", "let"],
+    "source": "bts-fan-bridge · lib/storage.ts",
+    "question": "An agent changed let to const. In storage.ts, token is never assigned again. Is this change safe?",
+    "diffBefore": "let token = process.env.BLOB_READ_WRITE_TOKEN",
+    "code": "const token = process.env.BLOB_READ_WRITE_TOKEN",
+    "choices": [
+      "Yes. const matches the code: the name is not pointed at a new value later.",
+      "No. const deletes the key.",
+      "No. Values from process.env only work with let."
+    ],
+    "answer": "Yes. const matches the code: the name is not pointed at a new value later.",
+    "explanation": "The only change is the keyword. The key is still read the same way. const is the better label when nothing reassigns token, because a later edit that did reassign it would be caught. This is a safe, small cleanup. It does not change what the fan's browser does."
+  },
+  {
+    "id": "s1-number-label",
+    "type": "review-diff",
+    "stage": 1,
+    "concepts": ["type-annotation", "string"],
+    "source": "Practice change. The real line in app/v/[id]/page.tsx has no : number.",
+    "glossary": [
+      {
+        "term": "ternary",
+        "plain": "A compact if, written condition ? valueWhenTrue : valueWhenFalse. The share page uses it to pick the decoded dedication, or an empty string when text is missing. You will practice these in stage 2."
+      }
+    ],
+    "question": "An agent added : number to the dedication. Is that a safe edit?",
+    "diffBefore": "const dedication = text ? decodeURIComponent(text) : ''",
+    "code": "const dedication: number = text ? decodeURIComponent(text) : ''",
+    "choices": [
+      "No. Both branches are strings: the decoded dedication, or ''. number is the wrong label.",
+      "Yes. A type label turns the text into a number when the page runs.",
+      "Yes. An empty string is a number."
+    ],
+    "answer": "No. Both branches are strings: the decoded dedication, or ''. number is the wrong label.",
+    "explanation": "decodeURIComponent returns text. The other branch is '', which is also text. Labeling dedication as number is a wrong assumption, and the type checker will reject the line. Type labels do not convert values. The real share page leaves the type to be inferred, and it is a string."
+  }
+]
