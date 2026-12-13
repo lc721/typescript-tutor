@@ -2,6 +2,8 @@
 
 A phone-friendly tutor for **reading** TypeScript well enough to review code from Cursor, Claude Code, and other agents. It runs entirely in the browser. There is no account and no server.
 
+**Live:** [lc721.github.io/typescript-tutor](https://lc721.github.io/typescript-tutor/) — tap Share → Add to Home Screen for an app-like experience.
+
 Sessions are five short questions. Progress stays in `localStorage` on this device. Ideas you miss come back at the start of a later session.
 
 ## Run it
