@@ -20,6 +20,8 @@ npm test
 npm run build
 ```
 
+`npm test` checks how a session is built. It does not open the app. To click through a session the way a phone would, use `.cursor/skills/verify-typescript-tutor/SKILL.md`.
+
 ## What's in v1
 
 - Stage 1, Basics: `const` and `let`, functions, and type labels such as `: string`.

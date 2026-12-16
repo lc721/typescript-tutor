@@ -1,0 +1,16 @@
+[
+  {
+    "id": "verify-stage3-props",
+    "type": "predict",
+    "stage": 3,
+    "concepts": ["props"],
+    "question": "Verification fixture: what is a prop?",
+    "code": "function Greeting(props: { name: string }) {\n  return <p>{props.name}</p>\n}",
+    "choices": [
+      "An input a component receives.",
+      "A saved answer on this device."
+    ],
+    "answer": "An input a component receives.",
+    "explanation": "Props are the inputs passed into a component."
+  }
+]
